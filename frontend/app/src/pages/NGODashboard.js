@@ -5,7 +5,6 @@ import StatCard from '../components/StatCard';
 import PredictiveChart from '../components/PredictiveChart';
 import CollaborationsPanel from '../components/Collaboration/CollaborationsPanel';
 import SharedReports from '../components/Collaboration/SharedReports';
-import PartnerActivity from '../components/Collaboration/PartnerActivity';
 import ngoService from '../services/ngoService';
 
 const NGODashboard = () => {
@@ -278,10 +277,9 @@ const handleCreateProject = async () => {
       {/* ================= PROJECTS TAB ================= */}
       {activeTab === 'projects' && (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-
+          <div className="mb-8">
             {/* PROJECTS */}
-            <div className="lg:col-span-2 bg-white rounded-xl shadow p-6">
+            <div className="bg-white rounded-xl shadow p-6">
 
   {/* ===== PROJECT HEADER (IMAGE 2) ===== */}
   <div className="flex items-center justify-between mb-4">
@@ -346,103 +344,8 @@ const handleCreateProject = async () => {
   ))}
 </div>
 
-
-           {/* QUICK ACTIONS */}
-<div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-
-  <h2 className="text-xl font-bold mb-4 text-gray-800 flex items-center gap-2">
-  <span className="w-2 h-6 bg-blue-500 rounded-full"></span>
-  Quick Actions
-</h2>
-
-  {/* Submit Report */}
-  <button
-    onClick={() => setShowReportModal(true)}
-    className="w-full flex items-start gap-4 p-4 border border-gray-200 rounded-lg mb-4
-           hover:bg-gray-50 hover:shadow-sm transition text-left"
-
-  >
-    <div className="w-11 h-11 flex items-center justify-center rounded-xl
-                bg-blue-100 text-blue-600 shadow-sm">
-
-      ✓
-    </div>
-    <div>
-      <p className="font-medium text-gray-800">
-        Submit Water Quality Report
-      </p>
-      <p className="text-sm text-gray-600">
-        Add new water quality data from stations
-      </p>
-    </div>
-  </button>
-
-  {/* Project Summary */}
-  <button
-    className="w-full flex items-start gap-4 p-4 border border-gray-200 rounded-lg mb-4 hover:bg-gray-50 hover:shadow-sm transition text-left"
-  >
-    <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-green-100 text-green-600">
-      📊
-    </div>
-    <div>
-      <p className="font-medium text-gray-800">
-        Create Project Summary
-      </p>
-      <p className="text-sm text-gray-600">
-        Generate comprehensive project reports
-      </p>
-    </div>
-  </button>
-
-  {/* Alert Settings */}
-  <button
-    className="w-full flex items-start gap-4 p-4 border border-gray-200 rounded-lg mb-4
-           hover:bg-gray-50 hover:shadow-sm transition text-left"
-
-  >
-    <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-yellow-100 text-yellow-600">
-      ⚠️
-    </div>
-    <div>
-      <p className="font-medium text-gray-800">
-        Configure Alert Settings
-      </p>
-      <p className="text-sm text-gray-600">
-        Set up notifications for critical parameters
-      </p>
-    </div>
-  </button>
-
-  {/* Analytics Dashboard */}
-  <button
-    onClick={() => navigate('/ngo/analytics')}
-    className="w-full flex items-start gap-4 p-4 border rounded-lg hover:bg-gray-50 text-left"
-  >
-    <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-purple-100 text-purple-600">
-      📈
-    </div>
-    <div>
-      <p className="font-medium text-gray-800">
-        View Analytics Dashboard
-      </p>
-      <p className="text-sm text-gray-600">
-        Interactive charts and data insights
-      </p>
-    </div>
-  </button>
-</div>
           </div>
           
-          
-
-          {/* PREDICTIVE */}
-          <div className="bg-white rounded-xl shadow p-6 mb-8">
-            <h2 className="text-xl font-bold mb-4">Predictive Analytics</h2>
-            {dashboardData.stations[0]?.id && (
-              <PredictiveChart stationId={dashboardData.stations[0].id} parameter="pH" />
-            )}
-          </div>
-
           
         </>
       )}
@@ -454,7 +357,6 @@ const handleCreateProject = async () => {
             <CollaborationsPanel />
             <SharedReports />
           </div>
-          <PartnerActivity />
         </>
       )}
 

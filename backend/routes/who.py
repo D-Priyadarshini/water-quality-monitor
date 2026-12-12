@@ -6,48 +6,42 @@ router = APIRouter(
     tags=["WHO"]
 )
 
-# WHO GHO Indicator API base
 WHO_BASE_URL = "https://ghoapi.azureedge.net/api"
 
 @router.get("/water")
 def get_who_water_data(
-    indicator: str = Query(..., description="WHO indicator code, e.g. WSH_WATER_BASIC"),
-    country: str = Query("IND", description="Country code like IND, USA"),
+    indicator: str = Query(...),
+    country: str = Query("IND"),
     limit: int = Query(50, ge=1, le=200)
 ):
-    """
-    Fetch WHO water-related indicator data.
-    Falls back to regional/global data if country data is unavailable.
-    """
-
     url = f"{WHO_BASE_URL}/{indicator}"
 
+    params = {
+        "$filter": f"SpatialDim eq '{country}'",
+        "$top": limit * 5
+    }
+
     try:
-        response = requests.get(url, timeout=10)
+        response = requests.get(url, params=params, timeout=10)
         response.raise_for_status()
         payload = response.json()
     except requests.exceptions.RequestException as e:
-        raise HTTPException(status_code=500, detail=f"WHO request failed: {str(e)}")
+        raise HTTPException(status_code=502, detail=f"WHO API error: {str(e)}")
     except ValueError:
-        raise HTTPException(status_code=500, detail="WHO response is not valid JSON")
+        raise HTTPException(status_code=502, detail="Invalid JSON from WHO")
 
     records = []
 
-    # WHO data is always inside payload["value"]
     for row in payload.get("value", []):
-        spatial = row.get("SpatialDim")
-        numeric_value = row.get("NumericValue")
-
-        if numeric_value is None:
+        val = row.get("NumericValue")
+        if val is None:
             continue
 
-        # Accept country, regional, or global values
-        if spatial in [country, "SEAR", "GLOBAL"]:
-            records.append({
-                "year": row.get("TimeDim"),
-                "value": numeric_value,
-                "region": spatial
-            })
+        records.append({
+            "year": row.get("TimeDim"),
+            "value": val,
+            "region": row.get("SpatialDim")
+        })
 
         if len(records) >= limit:
             break
@@ -55,6 +49,6 @@ def get_who_water_data(
     return {
         "source": "WHO",
         "indicator": indicator,
-        "requested_country": country,
+        "country": country,
         "records": records
     }
